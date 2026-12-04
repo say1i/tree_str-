@@ -28,3 +28,44 @@ tree_str+/
 ├── Tree/                   # Реализация бинарного дерева поиска и интерфейс ITree
 ├── Html/                   # Генератор Mermaid-диаграмм и экспорт в tree.html
 └── tests/                  # Модульные тесты (doctest)
+
+mkdir build
+cd build
+cmake .. -DCMAKE_TOOLCHAIN_FILE=<путь_к_vcpkg>/scripts/buildsystems/vcpkg.cmake
+cmake --build .
+Сборка и запуск
+1. Сборка через CMake (рекомендуется)
+
+Убедитесь, что у вас установлены CMake (версии 3.15+), компилятор с поддержкой C++20 и vcpkg с установленными пакетами boost-program-options и doctest.
+Bash
+
+mkdir build
+cd build
+cmake .. -DCMAKE_TOOLCHAIN_FILE=<путь_к_vcpkg>/scripts/buildsystems/vcpkg.cmake
+cmake --build .
+
+2. Прямая компиляция через g++ (без CMake/Boost, если требуется базовый запуск)
+Bash
+
+g++ -std=c++20 main.cpp Tree/Tree.cpp Html/TreeHtml.cpp -o tree_app
+./tree_app        # Linux / macOS
+.\tree_app.exe    # Windows
+
+Использование
+
+После запуска программы в консоли отобразится интерактивное меню для управления деревом:
+
+    Вставка новой строки в дерево.
+
+    Поиск и удаление элементов.
+
+    Обход и вывод содержимого в алфавитном порядке.
+
+    Экспорт визуализации (опция 8): сохраняет текущую структуру дерева в файл tree.html на основе Mermaid.js. Откройте этот файл в любом браузере для просмотра графа.
+
+Запуск тестов
+
+После сборки проекта через CMake запустите исполняемый файл тестов из директории сборки:
+Bash
+
+ctest --output-on-failure
